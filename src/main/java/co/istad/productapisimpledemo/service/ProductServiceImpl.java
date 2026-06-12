@@ -3,8 +3,10 @@ package co.istad.productapisimpledemo.service;
 import co.istad.productapisimpledemo.dto.ProductRequest;
 import co.istad.productapisimpledemo.dto.ProductResponse;
 import co.istad.productapisimpledemo.dto.UpdateProductRequest;
+import co.istad.productapisimpledemo.entity.Category;
 import co.istad.productapisimpledemo.entity.Product;
 import co.istad.productapisimpledemo.mapper.ProductMapper;
+import co.istad.productapisimpledemo.repository.CategoryRepository;
 import co.istad.productapisimpledemo.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,6 +23,7 @@ import java.util.NoSuchElementException;
 public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
+    private final CategoryRepository categoryRepository;
 
 //    private final ProductRepositoryOld productRepository = new ProductRepositoryOld();
 
@@ -62,8 +65,13 @@ public class ProductServiceImpl implements ProductService {
 //                        new Random().nextInt(1, 1001)
 //                )
 //        ));
+
+        Category category = categoryRepository.findById(product.categoryId())
+                .orElseThrow(() -> new NoSuchElementException("Category with id = " + product.categoryId() + " not found..!"));
+
         var pro = productMapper.mapToEntity(product);
         pro.setUser_id(1);
+        pro.setCategory(category);
 
         return productMapper.mapToResponse(productRepository.save(pro));
 

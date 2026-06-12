@@ -67,4 +67,9 @@ public class CategoryController {
     public Page<CategoryResponse> searchByName(@RequestParam String name, Pageable pageable) {
         return categoryService.searchByName(name, pageable);
     }
+
+    @PatchMapping("/soft-delete/{id}")
+    public CategoryResponse softDeleteById(@PathVariable Integer id) {
+        return categoryService.softDeleteById(id);
+    }
 }

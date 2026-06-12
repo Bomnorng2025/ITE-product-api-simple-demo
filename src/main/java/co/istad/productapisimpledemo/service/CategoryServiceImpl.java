@@ -28,6 +28,8 @@ public class CategoryServiceImpl implements CategoryService {
             throw new ResourceAlreadyExistException("Category with name = " + request.name() + " already exists..!");
         }
 
+        category.setIsDeleted(false);
+
         var newCategory = categoryRepository.save(category);
         return categoryMapper.toResponse(newCategory);
     }

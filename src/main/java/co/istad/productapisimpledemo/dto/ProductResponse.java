@@ -7,6 +7,6 @@ public record ProductResponse (
         String name,
         String description,
         Float price,
-        Category category
+        CategoryResponse category
 ) {
 }
