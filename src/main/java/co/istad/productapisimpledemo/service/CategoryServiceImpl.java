@@ -8,7 +8,9 @@ import co.istad.productapisimpledemo.mapper.CategoryMapper;
 import co.istad.productapisimpledemo.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,6 +25,14 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public CategoryResponse createCategory(CategoryRequest request) {
         Category category = categoryMapper.toEntity(request);
+
+        if (request.parentCategoryId() != null) {
+            var parentCategory = categoryRepository
+                    .findById(request.parentCategoryId())
+                    .orElseThrow(() -> new NoSuchElementException("Parent category with id = " + request.parentCategoryId() + "doesn't exists..!"));
+
+            category.setParentCategory(parentCategory);
+        }
 
         if(categoryRepository.existsByName(request.name())){
             throw new ResourceAlreadyExistException("Category with name = " + request.name() + " already exists..!");
@@ -95,5 +105,19 @@ public class CategoryServiceImpl implements CategoryService {
 
         checkCategory.setIsDeleted(true);
         return categoryMapper.toResponse(categoryRepository.save(checkCategory));
+    }
+
+//    find parent category with sorted
+    @Override
+    public Page<CategoryResponse> findParentCategories(String sortDirection, Pageable pageable) {
+        Sort sort = Sort.by(Sort.Direction.ASC, "name");
+        if ("desc".equalsIgnoreCase(sortDirection)) {
+            sort = sort.descending();
+        } else {
+            sort = sort.ascending();
+        }
+        pageable = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), sort);
+
+        return categoryRepository.findByParentCategoryIsNull(pageable);
     }
 }

@@ -11,9 +11,9 @@ import java.util.NoSuchElementException;
 @Repository
 public class ProductRepositoryOld {
     private List<Product> productList = new ArrayList<>() {{
-        add(new Product(1001, "Cocacola", "Nice when cool", 25.0f, 1, new Category()));
-        add(new Product(1002, "Coca", "Nice when cool", 20.0f, 2, new Category()));
-        add(new Product(1003, "Milk", "Nice when cool", 20.0f, 2, new Category()));
+//        add(new Product(1001, "Cocacola", "Nice when cool", 25.0f, 1, new Category()));
+//        add(new Product(1002, "Coca", "Nice when cool", 20.0f, 2, new Category()));
+//        add(new Product(1003, "Milk", "Nice when cool", 20.0f, 2, new Category()));
     }};
 
     public List<Product> getProductList() {

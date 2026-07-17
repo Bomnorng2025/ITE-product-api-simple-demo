@@ -5,6 +5,7 @@ import co.istad.productapisimpledemo.dto.CategoryResponse;
 import co.istad.productapisimpledemo.service.CategoryService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -27,8 +28,12 @@ public class CategoryController {
 //    }
 
     @GetMapping
-    public Page<CategoryResponse> getAllCategory(Pageable pageable) {
-        return categoryService.getAllCategory(pageable);
+    public Page<CategoryResponse> getAllCategory(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        PageRequest pageRequest = PageRequest.of(page, size);
+        return categoryService.getAllCategory(pageRequest);
     }
 
     @GetMapping("/{id}")
@@ -58,18 +63,32 @@ public class CategoryController {
     }
 
 //    ----------
-    @GetMapping("/{name}")
-    public Boolean getCategoryByName(@PathVariable String name) {
+    @GetMapping("/name/{name}")
+    public Boolean getExistByName(@PathVariable String name) {
         return categoryService.findByName(name);
     }
 
     @GetMapping("/search")
-    public Page<CategoryResponse> searchByName(@RequestParam String name, Pageable pageable) {
-        return categoryService.searchByName(name, pageable);
+    public Page<CategoryResponse> searchByName(
+            @RequestParam String name,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+            ) {
+        return categoryService.searchByName(name, PageRequest.of(page, size));
     }
 
     @PatchMapping("/soft-delete/{id}")
     public CategoryResponse softDeleteById(@PathVariable Integer id) {
         return categoryService.softDeleteById(id);
     }
+
+    @GetMapping("/parent")
+    public Page<CategoryResponse> findParentCategories(
+            @RequestParam(defaultValue = "asc") String sortDirection,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        return categoryService.findParentCategories(sortDirection, PageRequest.of(page, size));
+    }
+
 }

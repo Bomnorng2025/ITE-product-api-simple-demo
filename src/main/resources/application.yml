@@ -1,4 +1,18 @@
+file:
+  client-path: /files
+  storage-location: /Users/name/Documents/ITE/spring-boot/image-2/
+  base-url: http://localhost:${server.port}${file.client-path}/
+
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9999/realms/ite-realm
+  servlet:
+    multipart:
+      max-file-size: 10MB # max allocation for single file size
+      max-request-size: 30MB # ... for the whole request
   application:
     name: product-api-simple-demo
   datasource:
@@ -13,4 +27,11 @@ spring:
       hibernate:
         format_sql: true
 
+keycloak:
+  server-url: http://localhost:9999
+  realm: ite-realm
+  client-id: ite-spring-client
+  client-secret: pKJ1lbj8ftJKIDNtiO9A0orHETIAtGu8
 
+server:
+  port: 8080

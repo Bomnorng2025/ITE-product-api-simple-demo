@@ -9,6 +9,8 @@ public record CategoryRequest(
         String name,
 
         @Size(min = 1, max = 100)
-        String description
+        String description,
+        String icon,
+        Integer parentCategoryId
 ) {
 }

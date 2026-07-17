@@ -28,11 +28,11 @@ public class RestControllerAdvisor {
     }
 
     @ExceptionHandler(NoSuchMethodException.class)
-    public ResponseEntity<ErrorResponse> handleNoSuchElementException(NoSuchElementException ex) {
+    public ResponseEntity<ErrorResponse<?>> handleNoSuchElementException(NoSuchElementException ex) {
         return new ResponseEntity<>(
                 ErrorResponse.builder()
                         .message(ex.getMessage())
-                        .status(HttpStatus.BAD_REQUEST.value())
+                        .status(HttpStatus.NOT_FOUND.value())
                         .timestamp(LocalDateTime.now())
                         .build(),
                 HttpStatus.NOT_FOUND
@@ -40,11 +40,12 @@ public class RestControllerAdvisor {
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleMethodNotValidException(MethodArgumentNotValidException exception ){
+    public ResponseEntity<ErrorResponse<?>> handleMethodNotValidException(MethodArgumentNotValidException exception ){
         Map<String,String > errors = new HashMap<>();
-        exception.getBindingResult().getFieldErrors().forEach(
-                error ->
-                        errors.put(error.getField(), error.getDefaultMessage())
+        exception.getBindingResult().getFieldErrors()
+                .forEach(
+                        error ->
+                                errors.put(error.getField(), error.getDefaultMessage())
         );
         // should use entity response for better message
         return new ResponseEntity<>(

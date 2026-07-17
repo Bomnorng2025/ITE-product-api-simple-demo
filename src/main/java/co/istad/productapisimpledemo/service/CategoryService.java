@@ -20,4 +20,6 @@ public interface CategoryService {
     Boolean findByName(String name);
 
     CategoryResponse softDeleteById(Integer id);
+
+    Page<CategoryResponse> findParentCategories(String sortDirection, Pageable pageable);
 }
